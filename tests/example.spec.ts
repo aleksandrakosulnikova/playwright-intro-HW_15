@@ -4,15 +4,15 @@ test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
   await page.locator('')
 
-  // const username = page.locator('[id="username"]');
-  // const email = page.locator('[role=textbox][placeholder="Enter your email"]');
-  // const btm = page.locator('[id="submit-order"]');
-  //
-  // await username.fill('1234');
-  // await email.fill('1fdfdfdfdf@mail.ru');
-  // await expect(btn).toBeEnabled();
+  const username = page.locator('[id="username"]');
+  const email = page.locator('[role=textbox][placeholder="Enter your email"]');
+  const btn = page.locator('[id="submit-order"]');
 
-  // Expect a title "to contain" a substring.
+  await username.fill('1234');
+  await email.fill('1fdfdfdfdf@mail.ru');
+  await expect(btn).toBeEnabled();
+
+  //Expect a title "to contain" a substring.
   await expect(page).toHaveTitle("Fast and reliable end-to-end testing for modern web apps | Playwright");
 });
 
